@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Carolynn 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #8b3766;
+    background: linear-gradient(135deg, #ffd6e8, #e8d5ff, #fff0c9);
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.decoration {
+    position: absolute;
+    font-size: 30px;
+    animation: float 5s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.d1 { top: 8%; left: 8%; }
+.d2 { top: 18%; right: 10%; animation-delay: 1s; }
+.d3 { bottom: 15%; left: 12%; animation-delay: 2s; }
+.d4 { bottom: 12%; right: 12%; animation-delay: 0.5s; }
+.d5 { top: 50%; left: 4%; animation-delay: 1.5s; }
+.d6 { top: 55%; right: 5%; animation-delay: 2.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-20px) rotate(8deg); }
+}
+
+.section {
+    display: none;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 30px 18px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.section.active {
+    display: flex;
+}
+
+.card {
+    width: min(520px, 94vw);
+    padding: 35px 24px;
+    border: 3px solid white;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 15px 40px rgba(171, 91, 145, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 45px);
+    color: #e34f98;
+    margin-bottom: 18px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.small {
+    font-size: 15px;
+    color: #a65d8b;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    margin: 9px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.yes {
+    background: linear-gradient(135deg, #ff73ae, #e84393);
+    color: white;
+    box-shadow: 0 6px 15px #e8439344;
+}
+
+.no {
+    background: #fff;
+    color: #d94e91;
+    border: 2px solid #ffc0dc;
+}
+
+.message {
+    min-height: 30px;
+    color: #d83f88;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Gift box */
+.gift-area {
+    perspective: 800px;
+    margin: 35px auto;
+    width: 190px;
+    height: 175px;
+    cursor: pointer;
+    position: relative;
+}
+
+.gift {
+    position: absolute;
+    width: 160px;
+    height: 110px;
+    left: 15px;
+    bottom: 0;
+    background: linear-gradient(135deg, #ff9bc8, #ed4d9a);
+    border-radius: 8px 8px 15px 15px;
+    box-shadow: 0 15px 20px #c44d8b55;
+}
+
+.gift::before {
+    content: "";
+    position: absolute;
+    width: 27px;
+    height: 110px;
+    left: 66px;
+    background: #ffe17c;
+}
+
+.gift-lid {
+    position: absolute;
+    width: 180px;
+    height: 35px;
+    left: 5px;
+    bottom: 105px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ffb4d5, #ec65a5);
+    box-shadow: 0 5px 10px #b74b8255;
+    transform-origin: left bottom;
+    transition: transform 1s ease;
+    z-index: 2;
+}
+
+.gift-lid::before {
+    content: "";
+    position: absolute;
+    width: 27px;
+    height: 35px;
+    left: 76px;
+    background: #ffe17c;
+}
+
+.bow {
+    position: absolute;
+    bottom: 132px;
+    left: 65px;
+    font-size: 45px;
+    z-index: 3;
+    transition: 0.8s;
+}
+
+.gift-area.open .gift-lid {
+    transform: rotate(-115deg) translateY(-20px);
+}
+
+.gift-area.open .bow {
+    transform: translateY(-80px) rotate(30deg);
+    opacity: 0;
+}
+
+.gift-area.open .gift {
+    animation: bounce 0.6s;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+.love-note {
+    background: #fff4fa;
+    border: 2px dashed #f4a2c7;
+    border-radius: 22px;
+    padding: 22px;
+    margin-top: 22px;
+    line-height: 1.8;
+    color: #91416e;
+}
+
+.hidden {
+    display: none;
+}
+
+.heart {
+    font-size: 45px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #b16b94;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="decoration d1">🦋</div>
+    <div class="decoration d2">🌸</div>
+    <div class="decoration d3">💗</div>
+    <div class="decoration d4">🌼</div>
+    <div class="decoration d5">✨</div>
+    <div class="decoration d6">🎀</div>
+</div>
+
+<!-- SECTION 1: GIRLFRIEND QUESTION -->
+<section class="section active" id="question">
+    <div class="card">
+        <div class="heart">💗</div>
+        <p class="small">A very important question for you...</p>
+        <h1>Carolynn,</h1>
+        <p>Will you be my girlfriend? 🥺💕</p>
+
+        <button class="yes" onclick="sayYes()">YES 💖</button>
+        <button class="no" onclick="sayNo()">NO 🙈</button>
+
+        <div class="message" id="answerMessage"></div>
+        <div class="footer">Made with lots of love 🎀</div>
+    </div>
+</section>
+
+<!-- SECTION 2: YES CELEBRATION -->
+<section class="section" id="accepted">
+    <div class="card">
+        <div class="heart">🥰</div>
+        <h1>Yaaay!!! 💕</h1>
+        <p>You just made me the happiest person ever!</p>
+        <p>Welcome to our little love story, Carolynn. 🌷</p>
+        <button class="yes" onclick="goTo('birthday')">
+            Open Your Birthday Surprise 🎁
+        </button>
+    </div>
+</section>
+
+<!-- SECTION 3: BIRTHDAY GIFT -->
+<section class="section" id="birthday">
+    <div class="card">
+        <p class="small">I have something special for you...</p>
+        <h1>A Little Surprise! 🎀</h1>
+        <p>Tap the gift box to open your birthday surprise.</p>
+
+        <div class="gift-area" id="gift" onclick="openGift()">
+            <div class="gift-lid"></div>
+            <div class="bow">🎀</div>
+            <div class="gift"></div>
+        </div>
+
+        <p class="small" id="giftHint">Click me, Carolynn! 💗</p>
+    </div>
+</section>
+
+<!-- SECTION 4: BIRTHDAY MESSAGE -->
+<section class="section" id="birthdayMessage">
+    <div class="card">
+        <div class="heart">🎂💗</div>
+        <h1>Happy Birthday, Dear Carolynn!</h1>
+
+        <p>
+            Today is all about celebrating you, your beautiful smile,
+            and the happiness you bring into the world. 🌸
+        </p>
+
+        <div class="love-note">
+            💌 <strong>A little love note for you</strong><br><br>
+
+            I hope your birthday is as lovely and special as you are.
+            May your days be filled with laughter, your heart with
+            happiness, and your life with beautiful memories.
+
+            I may not have the perfect words to express everything,
+            but I want you to know that you are truly special to me.
+
+            Keep smiling, keep shining, and never forget how amazing
+            you are. ❤️
+
+            <br><br>
+            With love, always. 💕
+        </div>
+
+        <p style="margin-top: 20px;">Wishing you endless happiness, love and success! 🎉</p>
+        <div class="footer">Your special day deserves all the magic. 🦋</div>
+    </div>
+</section>
+
+<script>
+function goTo(sectionId) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function sayNo() {
+    const messages = [
+        "Oops! Wrong answer 😂 Try again, Carolynn! 💗",
+        "Are you sure? That button seems broken! 🙈 Try again!",
+        "Nope! You picked the wrong answer. Give it another try! 💕",
+        "Error 404: Correct answer not found. Try YES! 😂"
+    ];
+
+    const message = messages[
+        Math.floor(Math.random() * messages.length)
+    ];
+
+    document.getElementById("answerMessage").textContent = message;
+}
+
+function sayYes() {
+    goTo("accepted");
+    startMusic();
+}
+
+function openGift() {
+    const gift = document.getElementById("gift");
+
+    if (gift.classList.contains("open")) return;
+
+    gift.classList.add("open");
+    document.getElementById("giftHint").textContent =
+        "Surprise!!! 💖";
+
+    setTimeout(() => {
+        goTo("birthdayMessage");
+    }, 1200);
+}
+
+/* A simple original background melody */
+let audioContext;
+let musicStarted = false;
+
+function startMusic() {
+    if (musicStarted) return;
+
+    try {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        musicStarted = true;
+
+        const notes = [523, 659, 784, 659, 698, 784, 880, 784];
+        let index = 0;
+
+        function playNote() {
+            if (!musicStarted) return;
+
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.value = notes[index];
+
+            gain.gain.setValueAtTime(0.07, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audioContext.currentTime + 0.35
+            );
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.35);
+
+            index = (index + 1) % notes.length;
+            setTimeout(playNote, 450);
+        }
+
+        playNote();
+    } catch (error) {
+        console.log("Audio could not start:", error);
+    }
+}
+</script>
+
+</body>
+</html>
